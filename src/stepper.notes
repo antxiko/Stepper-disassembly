@@ -1,0 +1,1524 @@
+# Notas de Stepper. L nombre, C comentario, B cabecera, D datos, F anchura
+D 0x8000 0x8012 cabecera "AB" e INIT en 8012h
+D 0x970E 0x974E musica_voz_B 64 notas; 80h es silencio
+D 0x974E 0x978E musica_voz_C Lo mismo, el bajo
+D 0x978E 0x97AA notas El periodo de catorce notas
+D 0x97AA 0x97B4 rutina_para_la_RAM Escribe un byte en el video
+D 0x97B4 0x97BF calla_todo Parejas: registro del sonido y valor
+D 0x97BF 0x97CC sonido_del_recuento Parejas de registro y valor
+D 0x97CC 0x97D3 sonido_de_las_ranuras Parejas de registro y valor
+D 0x97D3 0x97D9 sonido_del_bonus Parejas de registro y valor
+D 0x97D9 0x97DE notas_del_bonus Cinco tonos
+D 0x97DE 0x97FB sonido_de_cada_letra Los del mensaje final
+D 0x97FB 0x981A sonido_de_la_salida Lo primero, lo que importa; 20h, espera
+D 0x981A 0x982B sonido_de_coger Lo mismo
+D 0x982B 0x983C sonido_del_rojo Lo mismo
+D 0x983C 0x984C sonido_de_la_pared Lo mismo
+D 0x984C 0x985A sonido_del_choque Lo mismo
+D 0x985A 0x988A musica_de_perder Dieciseis veces tres voces
+D 0x988A 0x98BA musica_de_acabar Dieciseis veces tres voces
+D 0x98BA 0x98C3 texto_NO_BONUS Se usa entero, o solo BONUS
+D 0x98C3 0x98CC texto_5000_PTS
+D 0x98CC 0x98DA puntos_por_enemigo 100, 200, 500, 1000, 2000, 4000 y 8000
+D 0x98DA 0x98DE colores_pedidos Azul, verde, amarillo y rojo
+D 0x98DE 0x98E2 colores_cogidos Los mismos, en la otra mitad
+D 0x98E2 0x98E8 caracteres_de_las_ranuras Los extremos y las cuatro
+D 0x98E8 0x98F7 texto_GAME_OVER
+D 0x98F7 0x9900 flechas De los nueve valores de la palanca a cuatro bits
+D 0x9900 0x9909 salto Lo que sube en cada vuelta: 24 puntos
+D 0x9909 0x9914 caida Y lo que baja. 80h, sigue igual
+D 0x9914 0x992B salto_alto 40 puntos
+D 0x992B 0x9938 texto_PUSH_ANY_KEY
+D 0x9938 0x9951 textos_de_la_portada "(C) 1985 ISOCO"
+D 0x9951 0x995E texto_PUSH_ANY_KEY_2
+D 0x995E 0x9966 texto_STEPPER
+D 0x9966 0x9975 texto_FLOOR
+D 0x9975 0x9984 texto_CONGRATULATION
+D 0x9984 0x999A texto_SCORE_PTS
+D 0x999A 0x99A4 texto_STEPPER_2
+D 0x99A4 0x9AAC mensaje_final En japones, con letras latinas
+D 0x9AAC 0x9AB8 colores_de_las_letras Doce juegos
+D 0x9AB8 0x9B08 dibujos_del_piso Diez caracteres
+D 0x9B08 0x9B0E colores_de_las_estrellas
+D 0x9B0E 0x9B26 colores_que_cambian Los de los puntitos y los brillos
+D 0x9B26 0x9B5E cifras_pequenas Las de los puntos
+D 0x9B5E 0x9B6A texto_ESCAPE_MODE
+D 0x9B6A 0x9B80 texto_RET_PLAY
+D 0x9B80 0x9B91 texto_STOP_COMMAND_MODE
+D 0x9B91 0x9BB1 textos_de_la_cinta SAVE, LOAD, FLOOR y PUSH RETURN KEY
+D 0x9BB1 0x9BC7 texto_CHANGE_FLOOR
+D 0x9BC7 0x9BD7 caracter_de_cada_cosa El de las dieciseis cosas que puede haber en una casilla
+D 0x9BD7 0x9C2F textos_de_COMMAND_MODE
+D 0x9C2F 0x9C3C texto_EDITOR_MODE
+D 0x9C3C 0x9C9C ayuda_del_editor
+D 0x9C9C 0x9E9C letras 64 caracteres
+D 0x9E9C 0x9FBC sprites Nueve; los otros nueve se hacen volviendolos
+D 0x9FBC 0x9FDC sprites_2 Las bolas y los ojos
+D 0x9FDC 0x9FFC cursor
+D 0x9FFC 0xA000 relleno FFh
+D 0xA000 0xA100 piso_1 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xA100 0xA200 piso_2 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xA200 0xA300 piso_3 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xA300 0xA400 piso_4 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xA400 0xA500 piso_5 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xA500 0xA600 piso_6 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xA600 0xA700 piso_7 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xA700 0xA800 piso_8 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xA800 0xA900 piso_9 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xA900 0xAA00 piso_10 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xAA00 0xAB00 piso_11 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xAB00 0xAC00 piso_12 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xAC00 0xAD00 piso_13 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xAD00 0xAE00 piso_14 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xAE00 0xAF00 piso_15 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xAF00 0xB000 piso_16 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xB000 0xB100 piso_17 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xB100 0xB200 piso_18 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xB200 0xB300 piso_19 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xB300 0xB400 piso_20 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xB400 0xB500 piso_21 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xB500 0xB600 piso_22 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xB600 0xB700 piso_23 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xB700 0xB800 piso_24 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xB800 0xB900 piso_25 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xB900 0xBA00 piso_26 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xBA00 0xBB00 piso_27 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xBB00 0xBC00 piso_28 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xBC00 0xBD00 piso_29 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xBD00 0xBE00 piso_30 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xBE00 0xBF00 piso_31 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+D 0xBF00 0xC000 piso_32 Veinte filas a dos bits por casilla, y una lista de cosas sueltas
+B 0x8012 ===== EL ARRANQUE Y LA PORTADA =====
+L 0x8012 inicio
+C 0x8012 los 32 pisos, desplegados en la RAM
+C 0x8015 y una rutina corta, para escribir en el video
+C 0x8018 la rutina que escribe en el video, copiada en la RAM
+C 0x801E 10 bytes
+C 0x8020 con el puerto de este MSX
+C 0x8023 el puerto del video
+C 0x8029 sprites de 16 por 16
+C 0x802B SCREEN 2
+C 0x802E borde negro
+C 0x8035 si se viene del editor
+C 0x8038 sin ruido al pulsar
+C 0x803B sin record
+C 0x803E el record
+L 0x8041 portada
+C 0x8041 la pantalla, en blanco
+C 0x8044 sin sprites
+C 0x8047 sin sonido
+C 0x804A los dibujos
+C 0x804D PUSH ANY KEY
+C 0x8050 texto PUSH ANY KEY
+C 0x8055 b, el color; de, el texto
+C 0x8058 quien lo ha hecho
+C 0x805B textos de la portada
+C 0x8060 b, el color; de, el texto
+C 0x8063 y PUSH ANY KEY
+C 0x8066 texto PUSH ANY KEY 2
+C 0x806B b, el color; de, el texto
+C 0x806E el titulo son las ocho primeras filas del piso 32
+C 0x8070 el piso, de 0 a 31
+C 0x8077 el piso, de 0 a 31
+C 0x807A nadie lo lee
+C 0x807C un hueco que no se usa
+L 0x8082 espera_en_la_portada
+C 0x8085 cada cierto tiempo
+C 0x8089 otro de los cuatro ladrillos
+C 0x8092 las letras
+C 0x8095 256 casillas
+L 0x8097 una_casilla_del_titulo
+C 0x8098 si es pared
+C 0x8099 si no, hueco
+L 0x809E pinta_la_casilla
+C 0x809E la rutina que escribe en el video, copiada en la RAM
+C 0x80A4 los dos monigotes, a un lado y a otro
+C 0x80B4 el enemigo
+C 0x80B7 otro dibujo
+L 0x80BF el_de_la_derecha
+C 0x80C4 y el jugador
+C 0x80C7 la fila de STOP
+C 0x80CE al editor
+C 0x80D4 ninguna tecla
+C 0x80D9 32 bytes
+C 0x80DE borra
+L 0x80E4 partida_nueva
+C 0x80E4 cero puntos
+C 0x80E7 los puntos, de diez en diez
+C 0x80EB si lleva una manzana
+C 0x80EE FFh: si
+C 0x80F0 un hueco que no se usa
+C 0x80F3 la barra, de 100
+C 0x80F5 hasta donde llega la barra
+C 0x80F8 cinco, contando el primero
+C 0x80FA los monigotes que quedan, contando este
+L 0x80FD empieza_el_piso
+C 0x8100 los colores de las estrellas
+C 0x8103 una fila de pared por encima
+C 0x8106 una fila de pared por encima
+C 0x8109 32 bytes
+C 0x810C una fila de pared por encima
+C 0x810E 32 bytes
+C 0x8110 y el piso, vacio
+C 0x8115 863 bytes
+C 0x8117 la cuenta de las vueltas
+C 0x811A el ultimo numero al azar
+C 0x811D las variables tambien
+C 0x8120 la cuenta de las vueltas
+C 0x8122 192 bytes
+C 0x8124 despliega el piso
+C 0x8127 y lo monta
+C 0x812A no tiene jugador: al editor
+C 0x812D el marcador
+C 0x8132 la rutina que escribe en el video, copiada en la RAM
+C 0x8138 la rutina que escribe en el video, copiada en la RAM
+C 0x813D texto STEPPER
+C 0x8140 si se viene del editor
+C 0x8143 no viene del editor
+C 0x8144 en amarillo si se viene del editor
+C 0x8148 en rojo si no
+L 0x814A pinta_el_marcador
+C 0x814A b, el color; de, el texto
+C 0x814D texto FLOOR
+C 0x8159 el numero del piso
+C 0x815C el piso, de 0 a 31
+C 0x815F a, el numero
+C 0x8162 cero puntos mas, para pintarlos
+C 0x8165 bc, de diez en diez
+C 0x8168 el record
+C 0x816B un hueco para escribir numeros
+C 0x8174 un hueco para escribir numeros
+C 0x817C los monigotes que quedan, contando este
+C 0x817F los de repuesto
+C 0x8182 caben dieciseis
+L 0x8188 pinta_los_que_quedan
+C 0x818E un monigote por cada uno
+L 0x8193 llena_la_barra
+C 0x8193 hasta donde llega la barra
+C 0x8196 la barra
+C 0x8199 la pinta
+C 0x819C los cuatro colores
+C 0x819F las cuatro ranuras: arriba, el color pedido; abajo, el cogido
+C 0x81A5 4 bytes
+C 0x81A7 y sus caracteres
+C 0x81AD 4 bytes
+C 0x81AF en el marcador
+C 0x81BB los baraja, con musica, y espera una flecha
+C 0x81BE empieza cayendo
+C 0x81C1 la musica, cada siete
+C 0x81C3 lo que falta para la nota siguiente
+C 0x81C9 la cuenta de las vueltas
+L 0x81CF vuelta_del_juego una por cuadro
+C 0x81D2 la cuenta de las vueltas
+C 0x81D5 si ha perdido
+C 0x81D8 sigue en pie
+C 0x81D9 ha perdido
+C 0x81DC los enemigos, en todas
+C 0x81DF la cuenta de las vueltas
+C 0x81E2 lo demas, una vuelta si y otra no
+C 0x81E8 los efectos, de cuatro en cuatro
+C 0x81EB el jugador
+C 0x81EE que no se vean cinco sprites en linea
+C 0x81F1 los puntitos
+C 0x81F4 la manzana lanzada
+C 0x81F7 los puntitos que ya ha dejado
+L 0x81FA mira_la_salida
+C 0x81FA la musica
+C 0x81FD la linea del jugador
+C 0x8200 por debajo del suelo
+C 0x8204 ha salido
+C 0x8207 la fila 7 del teclado
+C 0x820C ESC
+C 0x820E la pausa
+L 0x8211 espera_el_cuadro
+C 0x8211 la ranura que toca, a parpadeos
+C 0x8214 si sigue apretado el boton
+C 0x8217 si sigue apretado el boton
+C 0x8219 si el boton sigue apretado
+C 0x821C el reloj de la BIOS
+C 0x821F la cuenta de las vueltas
+L 0x8222 espera_al_reloj
+C 0x8223 aun no
+C 0x8225 una por cuadro
+L 0x8227 parpadea_la_ranura
+C 0x8227 cuantas estrellas lleva
+C 0x822A ya estan las cuatro
+C 0x822E y ha salido
+C 0x8230 su caracter
+C 0x8238 su sitio
+L 0x823E enciende_y_apaga
+C 0x823E la cuenta de las vueltas
+C 0x8241 cada medio segundo
+L 0x8248 pinta_la_ranura
+C 0x8248 la rutina que escribe en el video, copiada en la RAM
+L 0x824B parpadea_la_salida
+C 0x824B donde esta la salida
+C 0x8250 este piso no tiene
+C 0x8251 una flecha
+L 0x8255 mira_si_suelta
+C 0x8255 con que se juega: 0, flechas; 1, palanca
+C 0x825C sigue apretado
+L 0x825F quinto_sprite
+C 0x8262 lo dice el video
+C 0x8268 fuera
+C 0x826A la rutina que escribe en el video, copiada en la RAM
+C 0x8270 la rutina que escribe en el video, copiada en la RAM
+L 0x8273 colorea_los_puntitos
+C 0x8273 la cuenta de las vueltas
+C 0x827A ocho colores
+C 0x827C colores que cambian
+C 0x8283 una mitad cada vez
+L 0x828D media_docena_de_lineas
+L 0x8299 en_los_tres_tercios
+C 0x8299 3 veces
+L 0x829B tres_lineas
+C 0x829C la rutina que escribe en el video, copiada en la RAM
+C 0x829F la rutina que escribe en el video, copiada en la RAM
+L 0x82AF colorea_las_estrellas
+C 0x82B2 los de los cuatro caracteres
+C 0x82B5 colores pedidos
+C 0x82B8 4 veces
+L 0x82BA un_color
+B 0x82C9 ===== LOS PISOS =====
+L 0x82C9 despliega_los_pisos
+C 0x82C9 256 bytes cada uno
+C 0x82CE el piso, de 0 a 31
+L 0x82D1 despliega_un_piso
+C 0x82D3 el piso, una casilla por byte
+C 0x82D6 160 bytes: 640 casillas
+L 0x82D8 cuatro_casillas
+C 0x82D8 cuatro casillas
+C 0x82DB dos bits cada una
+L 0x82DD una_casilla
+C 0x82F0 y las cosas sueltas
+C 0x82F4 lo guarda a cuatro bits por casilla
+C 0x82FF el piso, de 0 a 31
+C 0x8303 treinta y dos
+C 0x8305 el piso, de 0 a 31
+L 0x830B pon_las_cosas_sueltas que es, y donde
+C 0x830B que es, o el sitio
+C 0x830F no hay mas
+C 0x8312 que es, o el sitio
+C 0x8317 que es, o el sitio
+C 0x831C el piso, una casilla por byte
+C 0x831F el de ese
+C 0x8320 el piso, una casilla por byte
+C 0x8321 que es, y donde
+L 0x8323 saca_las_ranuras
+C 0x8327 si lleva una manzana
+C 0x832A no lleva manzana
+C 0x832D rojo, si lleva una manzana
+L 0x832F pon_al_jugador
+C 0x832F la columna del jugador
+C 0x8337 a, cual; d y e, linea y columna; h, dibujo; l, color
+C 0x833A el tono
+C 0x8343 dieciseis vueltas
+L 0x8345 una_vuelta_de_la_tombola
+C 0x8347 la rutina que escribe en el video, copiada en la RAM
+C 0x834D cambia dos
+C 0x8350 una vuelta
+C 0x8352 a, cuantos
+C 0x8356 el tono sube
+C 0x835B tono de la voz A, parte fina
+C 0x8362 hasta donde este el jugador
+L 0x836D espera_una_flecha
+C 0x8371 el teclado o la palanca, por turnos
+C 0x8376 con la que se empiece, se sigue
+C 0x837E parpadea
+L 0x8385 parpadea_el_jugador
+C 0x8385 la rutina que escribe en el video, copiada en la RAM
+L 0x838A ya_ha_elegido
+C 0x838D con que se juega: 0, flechas; 1, palanca
+C 0x8391 la rutina que escribe en el video, copiada en la RAM
+L 0x8394 ranura_al_azar
+C 0x8394 las cuatro ranuras: arriba, el color pedido; abajo, el cogido
+C 0x8397 un numero
+L 0x839C la_de_mas_alla
+L 0x83A1 cambia_dos
+C 0x83AA los colores
+C 0x83B9 y los caracteres
+B 0x83C5 ===== PERDER Y ACABAR UN PISO =====
+L 0x83C5 pierde
+C 0x83CB panza arriba
+C 0x83CD la rutina que escribe en el video, copiada en la RAM
+C 0x83D0 blanco
+C 0x83D2 la rutina que escribe en el video, copiada en la RAM
+C 0x83D5 los volumenes
+C 0x83D8 la musica
+C 0x83DC su dibujo
+C 0x83DF 16 veces
+L 0x83E1 borra_una_linea de arriba abajo
+C 0x83E2 la rutina que escribe en el video, copiada en la RAM
+C 0x83EC la rutina que escribe en el video, copiada en la RAM
+C 0x83EF y suena una nota
+C 0x83F4 las dieciseis
+C 0x83F9 casi un segundo
+C 0x83FB a, cuantos
+C 0x83FE los monigotes que quedan, contando este
+C 0x8401 uno menos
+C 0x8402 los monigotes que quedan, contando este
+C 0x8405 era el ultimo
+L 0x840D fin_de_la_partida
+C 0x8422 GAME OVER
+C 0x8424 texto GAME OVER
+C 0x8429 b, el color; de, el texto
+C 0x842C segundo y medio
+L 0x8432 tres_voces_a_la_vez
+C 0x8433 tres
+L 0x8435 una_voz
+C 0x8435 el tono; FFh, silencio
+C 0x8438 FFh, callada
+L 0x8441 la_voz_siguiente
+C 0x844D a, cuantos
+L 0x8450 voz_callada
+L 0x8459 pon_el_volumen
+C 0x8459 3 veces
+C 0x845B volumen de la voz A
+C 0x845D a los tres
+L 0x845F un_volumen
+L 0x8466 piso_hecho
+C 0x846B a, cuantos
+C 0x8471 la musica
+C 0x8475 16 veces
+L 0x8477 una_nota
+C 0x847A dieciseis
+C 0x8481 a, cuantos
+L 0x8484 cambia_la_barra_por_puntos
+C 0x8484 sonido del recuento
+C 0x848A treinta puntos por cada dos de barra
+C 0x848D bc, de diez en diez
+C 0x8492 a, cuantos
+C 0x8495 y la barra baja
+C 0x8498 aun queda
+C 0x849A las cuatro ranuras: arriba, el color pedido; abajo, el cogido
+C 0x849D las cuatro ranuras
+L 0x849F mira_una_ranura
+C 0x84A0 lo pedido
+C 0x84A2 contra lo cogido
+C 0x84A3 una mal, y nada
+C 0x84A9 sonido del bonus
+C 0x84AF cuatro destellos
+L 0x84B1 un_destello
+C 0x84B6 los caracteres de las ranuras
+L 0x84B9 una_ranura
+L 0x84C2 pinta_y_toca
+C 0x84C4 la rutina que escribe en el video, copiada en la RAM
+C 0x84C9 un tono por ranura
+C 0x84D0 tono de la voz A, parte fina
+C 0x84D6 a, cuantos
+C 0x84E5 5000 PTS
+C 0x84E8 texto 5000 PTS
+C 0x84ED b, el color; de, el texto
+C 0x84F0 BONUS
+C 0x84F6 b, el color; de, el texto
+C 0x84FC sonido del recuento
+C 0x8502 los cinco mil
+C 0x8505 bc, de diez en diez
+L 0x8508 al_piso_siguiente
+C 0x850B los monigotes que quedan, contando este
+C 0x850E y uno mas de repuesto
+C 0x850F el piso, de 0 a 31
+C 0x8513 del 32 se vuelve al primero
+C 0x8515 el piso, de 0 a 31
+C 0x8518 si se viene del editor
+C 0x851B si no se viene del editor
+C 0x851C el final
+L 0x8522 sin_bonus
+C 0x8525 texto NO BONUS
+C 0x852A b, el color; de, el texto
+L 0x852F final
+C 0x8535 CONGRATULATION
+C 0x8538 texto CONGRATULATION
+C 0x853D b, el color; de, el texto
+C 0x8540 los puntos
+C 0x8543 texto SCORE PTS
+C 0x8548 b, el color; de, el texto
+C 0x854E un hueco para escribir numeros
+C 0x8556 y cuantos quedan
+C 0x8559 texto STEPPER 2
+C 0x855E b, el color; de, el texto
+C 0x8564 los monigotes que quedan, contando este
+C 0x8568 a, el numero
+C 0x8571 el mensaje
+C 0x8574 En japones, con letras latinas
+L 0x8577 una_linea_del_mensaje
+C 0x857F la de abajo
+L 0x8589 pide_una_tecla
+C 0x858C texto PUSH ANY KEY 2
+C 0x8591 b, el color; de, el texto
+L 0x8597 espera_una_tecla
+L 0x85A0 una_letra
+C 0x85A0 seis por segundo
+C 0x85A2 a, cuantos
+C 0x85A8 fin de la linea
+C 0x85A9 en verde
+C 0x85AB la rutina que escribe en el video, copiada en la RAM
+C 0x85B0 los espacios no suenan
+C 0x85B4 sonido de cada letra
+B 0x85BC ===== PIEZAS SUELTAS =====
+L 0x85BC espera_mas_de_un_segundo
+L 0x85BE espera_cuadros a, cuantos
+L 0x85C3 espera_un_cuadro
+L 0x85C7 borra_la_pantalla
+L 0x85D2 esconde_los_sprites
+L 0x85DD suma_a_hl
+L 0x85E2 resta_de_de_bc
+C 0x85E3 las columnas
+C 0x85E6 las lineas
+L 0x85E9 al_azar sale en a
+C 0x85EA el ultimo numero al azar
+C 0x85F2 del contador de refresco
+C 0x85F5 un byte de la ROM cualquiera
+C 0x85F6 el ultimo numero al azar
+L 0x85FC busca_la_casilla de, columna y linea; salen iy, en el piso, y hl, en la pantalla
+C 0x8603 lo que hay entre una y otra
+L 0x860A casilla_de_la_pantalla
+C 0x860D la linea, entre ocho y por treinta y dos
+C 0x8613 la fila
+C 0x8616 entre ocho
+L 0x8620 sprite_numero a
+C 0x8622 por 4
+L 0x8626 linea_del_sprite
+C 0x8626 a
+C 0x862A la rutina que escribe en el video, copiada en la RAM
+L 0x862D linea_y_columna
+C 0x8631 la rutina que escribe en el video, copiada en la RAM
+L 0x8634 dibujo_del_sprite
+C 0x8634 a
+C 0x863A por 4
+C 0x863C la rutina que escribe en el video, copiada en la RAM
+L 0x863F sprite_entero a, cual; d y e, linea y columna; h, dibujo; l, color
+C 0x8645 por 4
+C 0x8647 la rutina que escribe en el video, copiada en la RAM
+C 0x864B la rutina que escribe en el video, copiada en la RAM
+L 0x864E alarga_la_barra
+C 0x864E hasta donde llega la barra
+C 0x8651 el tope sube ocho
+C 0x8653 200 como mucho
+L 0x8659 tope_nuevo
+C 0x8659 hasta donde llega la barra
+C 0x865C y la barra, otros ocho
+L 0x8660 come
+C 0x8660 hasta donde llega la barra
+C 0x8663 veinte
+L 0x8665 suma_a_la_barra
+C 0x8666 la barra
+C 0x866A sin pasar del tope
+L 0x8670 gasta_la_barra
+C 0x8670 hasta donde llega la barra
+C 0x8674 la barra
+C 0x8677 dos
+C 0x867C se acabo
+C 0x867E si ha perdido
+L 0x8682 pinta_la_barra
+C 0x8682 la barra
+C 0x8686 una casilla por cada ocho
+L 0x8692 una_casilla_de_la_barra
+L 0x869A una_casilla_de_la_barra_p1
+C 0x869A la rutina que escribe en el video, copiada en la RAM
+L 0x86A1 la_casilla_partida
+L 0x86A7 se_tocan de contra bc; h y l, el alcance; con acarreo, si
+C 0x86A9 lo guarda en los de repuesto
+C 0x86AD en el borde de la pantalla
+L 0x86B9 mira_la_columna
+L 0x86C2 mira_si_esta_dentro
+C 0x86C6 el margen de la izquierda
+C 0x86CB y lo recupera
+C 0x86CC lo mismo, en la otra direccion
+C 0x86D0 el margen de arriba
+L 0x86D4 no_se_tocan
+L 0x86D6 suma_puntos bc, de diez en diez
+C 0x86D6 los puntos, de diez en diez
+C 0x86DA los puntos, de diez en diez
+C 0x86DE un hueco para escribir numeros
+C 0x86E4 su sitio
+C 0x86ED el record
+C 0x86F0 sin acarreo, para restar
+C 0x86F1 contra el record
+C 0x86F4 el record
+C 0x86F8 record nuevo
+L 0x86FD escribe_el_numero
+C 0x86FD un hueco para escribir numeros
+L 0x8702 numero_a_cifras
+C 0x8702 las cinco cifras
+L 0x870E tres_cifras
+C 0x871A lo que sobra son las unidades
+L 0x871D saca_una_cifra
+L 0x871E resta_otra_vez
+C 0x871E cuantas veces cabe
+C 0x8723 una de mas
+L 0x8728 escribe_con_un_cero
+C 0x872C la rutina que escribe en el video, copiada en la RAM
+L 0x872F salta_los_ceros
+C 0x8731 b, el color; de, el texto
+C 0x8735 un punto en su lugar
+C 0x8736 la rutina que escribe en el video, copiada en la RAM
+L 0x873D escribe b, el color; de, el texto
+L 0x8740 escribe_una_letra
+C 0x8744 la rutina que escribe en el video, copiada en la RAM
+L 0x874A escribe_el_piso a, el numero
+C 0x874B empiezan en uno
+C 0x874F un hueco para escribir numeros
+C 0x8756 un hueco para escribir numeros
+L 0x875E suena hl, el efecto; solo si importa mas que el que suena
+C 0x875E cuanto importa el efecto que suena
+C 0x8764 cuanto importa el efecto que suena
+C 0x8768 por donde va el efecto
+C 0x876D si suena un efecto
+L 0x8771 sigue_el_efecto
+C 0x8771 si suena un efecto
+C 0x8774 no suena nada
+C 0x8776 por donde va el efecto
+C 0x877C por donde va el efecto
+L 0x8781 quita_el_efecto
+C 0x8782 si suena un efecto
+C 0x8787 cuanto importa el efecto que suena
+L 0x878B calla
+C 0x878E calla todo
+L 0x8791 toca_hasta_una_espera
+C 0x8795 20h, espera; FFh, se acabo
+B 0x879F ===== LOS PUNTITOS Y LA MANZANA =====
+L 0x879F los_puntitos_se_cierran
+C 0x879F cuantos puntitos estan pisados
+C 0x87A2 ninguno
+C 0x87A4 los puntitos pisados, cuatro sitios
+C 0x87A8 cuatro a la vez
+L 0x87AA mira_un_puntito
+C 0x87AB su linea
+L 0x87BA cierra_un_puntito
+C 0x87BB su columna
+C 0x87C1 la columna del jugador
+C 0x87C5 de contra bc; h y l, el alcance; con acarreo, si
+C 0x87C8 aun lo esta pisando
+C 0x87C9 de, columna y linea; salen iy, en el piso, y hl, en la pantalla
+C 0x87CC ahora es pared
+C 0x87D0 el piso, de 0 a 31
+C 0x87D5 con el ladrillo de este piso
+C 0x87D7 la rutina que escribe en el video, copiada en la RAM
+C 0x87DA cuantos puntitos estan pisados
+C 0x87DD cuantos puntitos estan pisados
+C 0x87DE su linea
+C 0x87E2 sonido de la pared
+C 0x87E5 hl, el efecto; solo si importa mas que el que suena
+L 0x87E8 mueve_la_manzana
+C 0x87E8 la manzana en el aire: 1, lanzada; 2, cayendo
+C 0x87EB no hay manzana en el aire
+C 0x87EC no hay ninguna en el aire
+C 0x87EE lo que se mueve la manzana, o por donde va su caida
+C 0x87F2 la columna de la manzana
+C 0x87F6 cae
+C 0x87FA se ha salido
+L 0x8800 mira_donde_da
+C 0x8800 la columna de la manzana
+C 0x8804 c
+C 0x8807 esa casilla
+C 0x880C una pared
+C 0x8816 a, cual; d y e, linea y columna; h, dibujo; l, color
+C 0x8819 cuantos enemigos hay
+C 0x881C no hay enemigos
+C 0x881E los enemigos
+C 0x881F las fichas de los enemigos
+L 0x8823 mira_a_un_enemigo
+C 0x8824 si le han dado
+C 0x8827 como esta: 0, vivo; desde 1, escondido
+C 0x882A si no esta ya dado ni escondido
+L 0x8836 le_da
+C 0x8839 su columna
+C 0x883C su linea
+C 0x883F de contra bc; h y l, el alcance; con acarreo, si
+C 0x8842 no le ha dado
+C 0x8843 su casilla, byte bajo
+C 0x8846 su casilla, byte alto
+C 0x8849 deja su casilla
+C 0x884B lo que se mueve la manzana, o por donde va su caida
+C 0x884F la clase: 0, azul; 1, morado; 2, rojo
+C 0x8852 el rojo da un premio mas
+L 0x8858 cuenta_los_puntos
+C 0x8858 los puntos que ha dado
+C 0x885B dado
+C 0x885F por 2
+C 0x8860 cada uno vale mas que el anterior
+C 0x8867 la manzana en el aire: 1, lanzada; 2, cayendo
+L 0x886F apunta_los_puntos
+C 0x886F lo que se mueve la manzana, o por donde va su caida
+C 0x8876 bc, de diez en diez
+L 0x8879 cae_la_manzana
+C 0x8879 cada vez mas deprisa
+C 0x8880 lo que se mueve la manzana, o por donde va su caida
+C 0x8883 lo que se mueve la manzana, o por donde va su caida
+C 0x8884 a tope
+C 0x888A lo que se mueve la manzana, o por donde va su caida
+L 0x888B baja_la_manzana
+C 0x888C el suelo
+L 0x8894 rompe_la_pared
+C 0x8894 queda una escalera
+C 0x889A la rutina que escribe en el video, copiada en la RAM
+C 0x889D sonido de la pared
+C 0x88A0 hl, el efecto; solo si importa mas que el que suena
+L 0x88A3 quita_la_manzana
+C 0x88A4 la manzana en el aire: 1, lanzada; 2, cayendo
+B 0x88AF ===== EL JUGADOR =====
+L 0x88AF mueve_al_jugador
+C 0x88AF la columna del jugador
+C 0x88B3 si esta en el aire: 1, saltando; 2, cayendo
+C 0x88B6 no esta en el aire
+C 0x88B7 en el aire
+C 0x88BA si esta subiendo o bajando una escalera
+C 0x88BD no esta en una escalera
+C 0x88BE en una escalera
+C 0x88C1 con que se juega: 0, flechas; 1, palanca
+C 0x88C4 las flechas
+C 0x88C8 si sigue apretado el boton
+C 0x88CB el boton esta suelto
+C 0x88CC el boton no se ha soltado
+C 0x88CF con que se juega: 0, flechas; 1, palanca
+C 0x88D7 salta, o tira la manzana
+L 0x88DA anda
+C 0x88DB en medio de una casilla no se sube
+C 0x88E1 abajo
+C 0x88E6 cambia de signo
+C 0x88E8 arriba
+L 0x88ED a_un_lado
+C 0x88EF a la derecha
+C 0x88F3 cambia de signo
+C 0x88F5 a la izquierda
+C 0x88FC quieto
+C 0x88FD acaba el paso que tenia a medias
+L 0x8900 un_paso_de_lado
+C 0x8900 hacia donde mira: 1, a la derecha; FFh, a la izquierda
+C 0x8903 lo que se mueve de lado
+C 0x890A en una casilla justa: que hay debajo
+C 0x890D si choca
+L 0x8910 coloca_al_jugador
+C 0x8910 la columna del jugador
+C 0x891B si esta subiendo o bajando una escalera
+C 0x891E no esta en una escalera
+C 0x891F la cuenta de los pasos
+C 0x8924 entre 4
+C 0x8929 lo que se mueve de lado
+C 0x892C no va de lado
+C 0x892F hacia donde mira: 1, a la derecha; FFh, a la izquierda
+C 0x8937 los dibujos del otro lado
+L 0x893A pon_su_dibujo
+L 0x893E mira_lo_que_pisa
+C 0x893E la cuenta de los pasos
+C 0x8942 la cuenta de los pasos
+C 0x8945 cada 64 pasos
+C 0x8947 gasta
+C 0x894A la columna del jugador
+C 0x894E el centro del cuerpo
+C 0x8954 de, columna y linea; salen iy, en el piso, y hl, en la pantalla
+C 0x8957 esa casilla
+C 0x895C un puntito
+C 0x8961 la calavera
+C 0x8965 una manzana
+C 0x8969 nada, pared o escalera
+C 0x896A la salida
+C 0x896D lo guarda en los de repuesto
+C 0x8971 y lo recupera
+C 0x8972 una estrella
+C 0x8979 la F blanca
+C 0x897E la F roja
+C 0x8983 la P: desde ahora, salta mas
+C 0x8985 si salta mas alto
+L 0x8989 dibujo_de_la_escalera
+L 0x8993 sube_ocho_lineas
+C 0x899A los sprites salen un punto corridos
+L 0x899C le_mata
+C 0x899E si ha perdido
+L 0x89A2 coge_la_manzana
+C 0x89A2 si lleva una manzana
+C 0x89A5 no lleva manzana
+C 0x89A6 ya lleva una
+C 0x89A9 si lleva una manzana
+C 0x89B0 se pone rojo
+C 0x89B2 la rutina que escribe en el video, copiada en la RAM
+L 0x89B6 quita_la_cosa
+C 0x89B6 esa casilla
+C 0x89BA hueco
+C 0x89BC la rutina que escribe en el video, copiada en la RAM
+C 0x89BF sonido de coger
+C 0x89C2 hl, el efecto; solo si importa mas que el que suena
+L 0x89C5 coge_una_estrella
+C 0x89C5 lo guarda en los de repuesto
+C 0x89C6 cuantas estrellas lleva
+C 0x89CA la cuarta
+L 0x89CF apunta_el_color
+C 0x89CF cuantas estrellas lleva
+C 0x89D2 y lo recupera
+C 0x89D5 de que color es
+C 0x89DC y lo recupera
+C 0x89DF las cuatro ranuras: arriba, el color pedido; abajo, el cogido
+C 0x89E6 junto al que pedia esa ranura
+C 0x89F0 por 2
+C 0x89F4 por 2
+C 0x89F8 por 2
+C 0x89FC y la ranura cambia de color
+C 0x8A0E la rutina que escribe en el video, copiada en la RAM
+L 0x8A11 abre_la_salida
+C 0x8A14 donde esta la salida
+C 0x8A19 este piso no tiene
+C 0x8A1A un agujero
+C 0x8A1C su sitio en la pantalla
+C 0x8A20 donde esta la salida
+C 0x8A23 sonido de la salida
+C 0x8A26 hl, el efecto; solo si importa mas que el que suena
+L 0x8A29 pisa_un_puntito
+C 0x8A31 los puntitos pisados, cuatro sitios
+C 0x8A35 cuatro sitios
+L 0x8A37 mira_si_ya_esta
+C 0x8A37 su columna
+C 0x8A3A su linea
+C 0x8A43 este ya estaba
+L 0x8A4B apunta_el_puntito
+C 0x8A4B su columna
+C 0x8A4E su linea
+C 0x8A51 cuantos puntitos estan pisados
+C 0x8A54 cuantos puntitos estan pisados
+L 0x8A56 mira_las_flechas sale en b
+C 0x8A5A flechas
+L 0x8A63 casilla_de_delante
+C 0x8A63 hacia donde mira: 1, a la derecha; FFh, a la izquierda
+L 0x8A67 casilla_hacia c
+C 0x8A69 segun hacia donde vaya
+C 0x8A6E por el lado derecho
+L 0x8A71 busca_esa_casilla
+C 0x8A71 de, columna y linea; salen iy, en el piso, y hl, en la pantalla
+L 0x8A76 si_choca
+C 0x8A7A la columna del jugador
+L 0x8A7F hay_suelo_debajo
+C 0x8A7F de, columna y linea; salen iy, en el piso, y hl, en la pantalla
+C 0x8A82 esa casilla
+C 0x8A87 en una escalera
+C 0x8A8C la casilla de debajo
+C 0x8A91 pared
+L 0x8AA1 empieza_a_caer
+C 0x8AA2 lo que se mueve de lado
+C 0x8AA5 cae
+C 0x8AA7 si esta en el aire: 1, saltando; 2, cayendo
+C 0x8AAD por donde va el salto
+L 0x8AB1 por_la_escalera
+C 0x8AB1 lo guarda en los de repuesto
+C 0x8AB2 si la hay
+C 0x8ABA la casilla de encima
+C 0x8ABF la casilla de debajo
+L 0x8AC2 sube_o_baja
+C 0x8AC9 y lo recupera
+C 0x8ACA si esta subiendo o bajando una escalera
+L 0x8AD2 hay_escalera
+C 0x8AD2 c
+C 0x8AD5 la casilla de encima
+C 0x8ADA arriba
+C 0x8ADC aqui
+C 0x8ADD esa casilla
+C 0x8AE7 hacia abajo
+C 0x8AE8 la casilla de debajo
+L 0x8AF0 en_la_escalera
+C 0x8AF0 si lleva una manzana
+C 0x8AF3 no lleva manzana
+C 0x8AF6 si sigue apretado el boton
+C 0x8AF9 la manzana en el aire: 1, lanzada; 2, cayendo
+C 0x8AFC con la manzana, tambien se puede tirar
+C 0x8AFF con que se juega: 0, flechas; 1, palanca
+L 0x8B08 un_punto_de_escalera
+C 0x8B08 si esta subiendo o bajando una escalera
+C 0x8B0E hasta la casilla siguiente
+C 0x8B14 si esta subiendo o bajando una escalera
+C 0x8B17 lo que se mueve de lado
+L 0x8B22 pulsa_el_boton
+C 0x8B24 a la derecha
+C 0x8B28 cambia de signo
+C 0x8B2A a la izquierda
+L 0x8B31 mira_a_ese_lado
+C 0x8B31 hacia donde mira: 1, a la derecha; FFh, a la izquierda
+L 0x8B34 salta_o_tira
+C 0x8B34 lo que se mueve de lado
+C 0x8B37 si lleva una manzana
+C 0x8B3A no lleva manzana
+C 0x8B3D la manzana en el aire: 1, lanzada; 2, cayendo
+C 0x8B40 no hay manzana en el aire
+L 0x8B44 tira_la_manzana
+C 0x8B45 si lleva una manzana
+C 0x8B49 si sigue apretado el boton
+C 0x8B4F vuelve a ser amarillo
+C 0x8B51 la rutina que escribe en el video, copiada en la RAM
+C 0x8B55 segun como este dibujado
+C 0x8B58 de espaldas, en la escalera
+C 0x8B5A la deja caer
+C 0x8B63 hacia donde mira: 1, a la derecha; FFh, a la izquierda
+C 0x8B67 tres puntos por vuelta
+C 0x8B6D o al otro lado
+L 0x8B6F lanza
+L 0x8B70 manzana_en_el_aire
+C 0x8B70 la manzana en el aire: 1, lanzada; 2, cayendo
+C 0x8B74 a cuantos lleva dados
+C 0x8B77 la columna de la manzana
+L 0x8B7C puede_saltar
+C 0x8B7C de, columna y linea; salen iy, en el piso, y hl, en la pantalla
+C 0x8B7F la casilla de debajo
+C 0x8B84 con suelo
+C 0x8B88 esa casilla
+C 0x8B8D en una escalera, no
+L 0x8B90 no_puede
+L 0x8B92 mira_los_dos_pies
+C 0x8B95 hay suelo debajo
+C 0x8B99 el otro pie
+L 0x8BA3 salta
+C 0x8BA5 si esta en el aire: 1, saltando; 2, cayendo
+C 0x8BA8 si sigue apretado el boton
+C 0x8BAB si salta mas alto
+C 0x8BAE salta lo normal
+C 0x8BAF 24 puntos
+C 0x8BB4 40, con la P
+L 0x8BB7 empieza_el_salto
+C 0x8BB7 por donde va el salto
+L 0x8BBA en_el_aire
+C 0x8BBA por donde va el salto
+C 0x8BBF sigue bajando igual
+L 0x8BC6 un_paso_del_salto
+C 0x8BC6 por donde va el salto
+C 0x8BCC lo que se mueve de lado
+C 0x8BD3 subiendo: el techo
+C 0x8BD6 lo que se mueve de lado
+C 0x8BD9 no va de lado
+C 0x8BDA de lado: una pared
+C 0x8BDD bajando: el suelo
+L 0x8BE3 mira_el_techo
+C 0x8BE6 no hay
+C 0x8BE7 la columna del jugador
+C 0x8BEF la columna del jugador
+L 0x8BF8 da_en_el_techo
+C 0x8BF8 la linea del jugador
+C 0x8BFC a caer
+C 0x8BFF por donde va el salto
+L 0x8C04 rebota_en_la_pared
+C 0x8C08 la columna del jugador
+C 0x8C0C lo que se mueve de lado
+C 0x8C0F hacia el otro lado
+C 0x8C11 lo que se mueve de lado
+C 0x8C14 hacia donde mira: 1, a la derecha; FFh, a la izquierda
+L 0x8C17 suena_el_choque
+C 0x8C17 sonido del choque
+C 0x8C1A hl, el efecto; solo si importa mas que el que suena
+L 0x8C1D mira_el_suelo
+C 0x8C1D si esta en el aire: 1, saltando; 2, cayendo
+C 0x8C20 cayendo desde el principio
+L 0x8C28 llega_al_suelo
+C 0x8C2D si esta en el aire: 1, saltando; 2, cayendo
+C 0x8C30 hacia donde mira: 1, a la derecha; FFh, a la izquierda
+C 0x8C33 lo que se mueve de lado
+C 0x8C36 la manzana en el aire: 1, lanzada; 2, cayendo
+C 0x8C39 no hay manzana en el aire
+C 0x8C3E de, columna y linea; salen iy, en el piso, y hl, en la pantalla
+C 0x8C44 la casilla de debajo
+C 0x8C47 si pisa una pared
+C 0x8C4A la de dos mas abajo
+C 0x8C4D y debajo hay una manzana
+C 0x8C50 la manzana
+C 0x8C53 la siguiente
+C 0x8C56 se suelta
+C 0x8C5C la rutina que escribe en el video, copiada en la RAM
+C 0x8C63 hl, la casilla; sale en de
+C 0x8C66 y cae
+L 0x8C70 cae_hasta_algo
+C 0x8C70 de, columna y linea; salen iy, en el piso, y hl, en la pantalla
+C 0x8C73 la casilla de debajo
+L 0x8C81 choca_de_lado
+C 0x8C84 esa casilla
+C 0x8C91 la casilla de debajo
+L 0x8C94 mira_la_de_debajo
+L 0x8C99 hay_suelo
+C 0x8C9B una casilla mas abajo
+L 0x8CA3 hay_techo
+C 0x8CA3 de, columna y linea; salen iy, en el piso, y hl, en la pantalla
+C 0x8CA6 esa casilla
+C 0x8CB4 en el borde, la primera de la fila
+C 0x8CB7 la casilla de al lado
+C 0x8CBC la primera de la fila
+L 0x8CBF mira_si_es_pared
+B 0x8CC4 ===== LOS ENEMIGOS =====
+L 0x8CC4 mueve_a_los_enemigos
+C 0x8CC4 cuantos enemigos hay
+C 0x8CC7 no hay enemigos
+C 0x8CC8 este piso no tiene
+C 0x8CCC a que enemigo le toca
+C 0x8CCF las fichas de los enemigos
+L 0x8CD3 uno_detras_de_otro
+C 0x8CD7 a que enemigo le toca
+C 0x8CDA a que enemigo le toca
+L 0x8CE4 mueve_a_un_enemigo
+C 0x8CE4 lo que falta para que se mueva
+C 0x8CE7 no le toca
+C 0x8CE8 su columna
+C 0x8CEB su linea
+C 0x8CEE hacia que lado va
+C 0x8CF1 hacia arriba o abajo
+C 0x8CF4 la clase: 0, azul; 1, morado; 2, rojo
+C 0x8CF8 el morado y el rojo, cada dos
+C 0x8CFC el azul, cada tres
+L 0x8CFD mira_como_esta
+C 0x8CFD lo que falta para que se mueva
+C 0x8D01 si le han dado
+C 0x8D05 le han dado
+C 0x8D09 ¿2?
+C 0x8D0B como esta: 0, vivo; desde 1, escondido
+C 0x8D0E el rojo va por libre
+C 0x8D12 escondido
+C 0x8D15 su casilla, byte bajo
+C 0x8D18 su casilla, byte alto
+C 0x8D1B 0, anda; 1, cae; 2, sube o baja
+L 0x8D2F pon_su_dibujo_2
+C 0x8D2F su columna
+C 0x8D32 su linea
+C 0x8D35 hacia que lado va
+L 0x8D41 de_espaldas
+C 0x8D41 0, anda; 1, cae; 2, sube o baja
+C 0x8D44 en una escalera
+L 0x8D4B mueve_las_patas
+C 0x8D4B la cuenta de las vueltas
+C 0x8D4E cada dieciseis
+L 0x8D55 su_color
+C 0x8D55 la clase: 0, azul; 1, morado; 2, rojo
+C 0x8D59 azul
+C 0x8D5D morado
+L 0x8D5F mira_si_le_toca
+C 0x8D67 la columna del jugador
+C 0x8D6B de contra bc; h y l, el alcance; con acarreo, si
+C 0x8D6E no
+C 0x8D6F lo mata
+C 0x8D71 si ha perdido
+L 0x8D75 pinta_al_enemigo
+C 0x8D79 a que enemigo le toca
+C 0x8D7C a, cual; d y e, linea y columna; h, dibujo; l, color
+L 0x8D81 ocupa_su_casilla
+L 0x8D84 marca_la_casilla
+C 0x8D84 para que no se junten dos
+C 0x8D86 su casilla, byte bajo
+C 0x8D89 su casilla, byte alto
+L 0x8D8E la_de_antes
+C 0x8D8E su casilla, byte bajo
+C 0x8D91 su casilla, byte alto
+L 0x8D98 cae
+C 0x8D9A como el jugador
+C 0x8D9D por donde va la caida
+C 0x8DA4 por donde va la caida
+C 0x8DA7 ¿negativo?
+C 0x8DAD por donde va la caida
+L 0x8DB0 baja
+C 0x8DB2 de, columna y linea; salen iy, en el piso, y hl, en la pantalla
+C 0x8DB5 la casilla de debajo
+C 0x8DB8 aire
+C 0x8DBC los puntitos no lo sujetan
+C 0x8DC4 0, anda; 1, cae; 2, sube o baja
+L 0x8DCA por_la_escalera_2
+C 0x8DCB hasta la casilla siguiente
+C 0x8DD0 arriba o abajo
+L 0x8DD5 elige_camino
+C 0x8DD7 cuando da la vuelta
+C 0x8DDA el morado se esconde
+C 0x8DDD de, columna y linea; salen iy, en el piso, y hl, en la pantalla
+C 0x8DE0 esa casilla
+C 0x8DE7 la casilla de debajo
+L 0x8DF2 busca_al_jugador
+C 0x8DF2 la columna del jugador
+C 0x8DF6 a la misma altura
+C 0x8DF9 esta mas abajo
+C 0x8DFB la casilla de debajo
+C 0x8E00 o mas arriba
+C 0x8E02 la casilla de encima
+L 0x8E05 mira_si_puede
+C 0x8E05 por una escalera
+L 0x8E11 si_quiere_subir
+C 0x8E16 esa casilla
+L 0x8E1D no_lo_sigas_al_saltar
+C 0x8E1D 0, anda; 1, cae; 2, sube o baja
+C 0x8E23 si esta en el aire: 1, saltando; 2, cayendo
+C 0x8E26 no esta en el aire
+C 0x8E2E cambia de signo
+L 0x8E30 esta_cerca
+C 0x8E30 si salta a menos de 32 puntos
+L 0x8E34 toma_la_escalera
+C 0x8E34 hacia arriba o abajo
+C 0x8E37 0, anda; 1, cae; 2, sube o baja
+C 0x8E40 un renglon de la pantalla
+L 0x8E47 un_paso_de_escalera
+L 0x8E4C a_la_de_arriba
+L 0x8E50 a_caer
+C 0x8E50 0, anda; 1, cae; 2, sube o baja
+C 0x8E54 por donde va la caida
+L 0x8E5B hacia_el_jugador
+C 0x8E5B 0, anda; 1, cae; 2, sube o baja
+C 0x8E62 la columna del jugador
+C 0x8E66 a la derecha
+C 0x8E6A o a la izquierda
+L 0x8E6C fija_el_lado
+C 0x8E6C hacia que lado va
+L 0x8E6F anda_2
+C 0x8E6F 0, anda; 1, cae; 2, sube o baja
+C 0x8E76 c
+C 0x8E79 esa casilla
+C 0x8E8C una pared: media vuelta
+C 0x8E8E hacia que lado va
+C 0x8E91 su columna
+C 0x8E94 lo que falta para que se esconda
+C 0x8E97 y se acerca el momento de esconderse
+C 0x8E99 lo que falta para que se esconda
+L 0x8E9F se_esconde
+C 0x8E9F la clase: 0, azul; 1, morado; 2, rojo
+C 0x8EA2 el azul, no
+C 0x8EA6 la linea del jugador
+C 0x8EA9 ni si esta a la altura del jugador
+C 0x8EAD como esta: 0, vivo; desde 1, escondido
+L 0x8EB4 ensena_los_puntos
+C 0x8EB4 64 vueltas
+C 0x8EB8 si le han dado
+C 0x8EBB los puntos que ha dado
+C 0x8EBE el cartel de cuanto ha dado
+L 0x8EC6 deja_algo
+C 0x8EC6 si le han dado
+C 0x8ECA volvera a salir por otro lado
+C 0x8ECF ¿32?
+C 0x8ED2 de, columna y linea; salen iy, en el piso, y hl, en la pantalla
+C 0x8ED5 esa casilla
+C 0x8EDB sale en a
+C 0x8EDE una de cada ocho veces
+C 0x8EE1 una F blanca
+C 0x8EE3 esa casilla
+C 0x8EE8 la rutina que escribe en el video, copiada en la RAM
+L 0x8EEB escondido
+C 0x8EEB como esta: 0, vivo; desde 1, escondido
+C 0x8EEE ya toca
+C 0x8EF2 entre 8
+C 0x8EF8 se hunde, o sale
+L 0x8F00 sale_por_otro_lado
+C 0x8F00 sale en a
+C 0x8F03 una linea al azar
+C 0x8F0C la linea del jugador
+C 0x8F0F lejos del jugador
+L 0x8F17 busca_un_hueco
+C 0x8F17 sale en a
+C 0x8F1D de, columna y linea; salen iy, en el piso, y hl, en la pantalla
+C 0x8F26 su casilla, byte bajo
+C 0x8F29 su casilla, byte alto
+C 0x8F2C hl, la casilla; sale en de
+C 0x8F2F su columna
+C 0x8F32 su linea
+C 0x8F35 lo que falta para que se esconda
+C 0x8F39 la columna del jugador
+C 0x8F41 FFh: si
+L 0x8F43 hacia_donde_sale
+C 0x8F43 hacia que lado va
+L 0x8F47 primer_hueco_libre
+C 0x8F4C una casilla vacia
+C 0x8F50 o ninguna
+C 0x8F53 sale en a
+L 0x8F5C el_rojo_rebota
+L 0x8F65 pinta_el_rojo
+C 0x8F65 su columna
+C 0x8F68 su linea
+C 0x8F6E la cuenta de las vueltas
+C 0x8F71 parpadea
+L 0x8F78 mira_si_lo_toca
+C 0x8F7F a que enemigo le toca
+C 0x8F82 a, cual; d y e, linea y columna; h, dibujo; l, color
+C 0x8F86 como esta: 0, vivo; desde 1, escondido
+C 0x8F8E la columna del jugador
+C 0x8F92 de contra bc; h y l, el alcance; con acarreo, si
+C 0x8F96 gasta la barra, pero no mata
+C 0x8F99 sonido del rojo
+C 0x8F9C hl, el efecto; solo si importa mas que el que suena
+L 0x8F9F el_rojo_escondido
+C 0x8F9F como esta: 0, vivo; desde 1, escondido
+L 0x8FA4 rebota_de_arriba_abajo
+C 0x8FA9 los bordes
+C 0x8FB4 bajando, por el borde de abajo
+L 0x8FB7 mira_arriba_o_abajo
+C 0x8FB7 de, columna y linea; salen iy, en el piso, y hl, en la pantalla
+C 0x8FBB esa casilla
+C 0x8FBE una pared
+C 0x8FCC la casilla de al lado
+C 0x8FD1 la primera de la fila
+L 0x8FD4 mira_la_otra
+C 0x8FD6 no hay pared
+L 0x8FD7 cambia_de_sentido
+C 0x8FD8 cambia de signo
+C 0x8FDA hacia arriba o abajo
+C 0x8FDD su linea
+L 0x8FE1 rebota_de_lado
+C 0x8FE2 un punto
+L 0x8FEE mira_a_ese_lado_2
+C 0x8FEE de, columna y linea; salen iy, en el piso, y hl, en la pantalla
+C 0x8FF2 esa casilla
+C 0x8FFF la casilla de debajo
+C 0x9004 no hay pared
+L 0x9005 cambia_de_lado
+C 0x9006 cambia de signo
+C 0x9008 hacia que lado va
+C 0x900B su columna
+B 0x900F ===== MONTAR EL PISO =====
+L 0x900F monta_el_piso
+C 0x9017 la rutina que escribe en el video, copiada en la RAM
+C 0x901B cuantos enemigos hay
+C 0x901E el piso, una casilla por byte
+C 0x9024 el jugador
+C 0x9026 mira si esta en la lista
+C 0x9028 no hay
+C 0x902C hl, la casilla; sale en de
+C 0x902F la columna del jugador
+C 0x9033 las fichas de los enemigos
+C 0x9037 los enemigos: 0Bh, 0Ch y 0Dh
+L 0x9039 busca_enemigos
+C 0x9039 el piso, una casilla por byte
+L 0x903F busca_otro
+C 0x903F mira si esta en la lista
+C 0x9045 ya no hay mas clases
+L 0x9049 busca_la_salida
+C 0x9049 la fila de abajo: 0Fh, donde saldra la salida
+C 0x904C 32 bytes
+C 0x904F en la fila de abajo
+C 0x9051 mira si esta en la lista
+C 0x9056 de momento, suelo
+C 0x9058 donde esta la salida
+L 0x905B saca_las_filas
+C 0x905D el piso, una casilla por byte
+C 0x9060 diecinueve, y la pantalla baja con cada una
+L 0x9065 una_fila
+L 0x906F una_cosa
+C 0x9070 una estrella
+L 0x9076 la_cosa_rara
+L 0x9077 su_caracter
+C 0x907D uno por cosa
+L 0x9085 escribela
+C 0x9085 la rutina que escribe en el video, copiada en la RAM
+L 0x9099 un_ladrillo
+L 0x909E una_estrella
+C 0x909F cuatro como mucho
+C 0x90A3 cada una, de un color
+L 0x90B0 baja_la_pantalla
+C 0x90B3 a, cuantos
+C 0x90B9 las diecinueve filas
+L 0x90BB baja_una_fila
+C 0x90BC un renglon de la pantalla
+C 0x90C1 un hueco para apuntar filas de la pantalla
+C 0x90C7 32 bytes
+C 0x90CA sin acarreo, para restar
+C 0x90CE un hueco para apuntar filas de la pantalla
+L 0x90DA sitio_de_la_casilla hl, la casilla; sale en de
+C 0x90DB el piso, una casilla por byte
+C 0x90DE sin acarreo, para restar
+C 0x90E9 entre 2
+C 0x90EB entre 2
+C 0x90EC entre 2
+C 0x90EE entre 2
+L 0x90F6 apunta_un_enemigo
+C 0x90FB su clase
+C 0x90FE la clase: 0, azul; 1, morado; 2, rojo
+C 0x9101 hl, la casilla; sale en de
+C 0x9104 su columna
+C 0x9107 su linea
+C 0x910A hacia arriba o abajo
+C 0x910E su casilla, byte bajo
+C 0x9111 su casilla, byte alto
+C 0x9114 lo que falta para que se mueva
+C 0x9123 el rojo
+L 0x9125 hacia_el_jugador_2
+C 0x9125 la columna del jugador
+L 0x9133 pon_al_enemigo
+C 0x9133 hacia que lado va
+L 0x9139 otro_enemigo
+C 0x9139 cuantos enemigos hay
+C 0x913D cuantos enemigos hay
+C 0x9140 a, cual; d y e, linea y columna; h, dibujo; l, color
+C 0x914B cuantos enemigos hay
+C 0x914E cuatro como mucho
+L 0x9157 pon_al_rojo
+C 0x915B sale en a
+C 0x915E a un lado o a otro
+C 0x9162 FFh: si
+L 0x9164 apunta_su_lado
+C 0x9164 hacia que lado va
+L 0x9169 ladrillo_de_este_piso
+C 0x9169 el piso, de 0 a 31
+C 0x916C cuatro dibujos
+B 0x9171 ===== LA PAUSA Y EL EDITOR =====
+L 0x9171 pausa ESCAPE MODE
+C 0x9176 a, cuantos
+C 0x9179 guarda el marcador
+C 0x917C un hueco para apuntar filas de la pantalla
+C 0x9188 texto ESCAPE MODE
+C 0x9194 texto RET PLAY
+C 0x91A0 texto STOP COMMAND MODE
+C 0x91A9 el piso, de 0 a 31
+C 0x91AC solo en los dieciseis primeros pisos
+C 0x91AE se ofrece el editor
+L 0x91B1 espera_en_la_pausa
+C 0x91B1 la fila 4 del teclado
+C 0x91B6 R
+C 0x91B8 a empezar el piso, con uno menos
+C 0x91BA la fila 7 del teclado
+C 0x91BF STOP
+C 0x91C4 el piso, de 0 a 31
+C 0x91C9 COMMAND MODE
+L 0x91CC mira_RETURN
+C 0x91D0 el marcador, como estaba
+C 0x91DC la cuenta de las vueltas
+L 0x91E5 vuelve_a_empezar
+C 0x91E5 los monigotes que quedan, contando este
+C 0x91E8 los monigotes que quedan, contando este
+L 0x91F2 borra_el_marcador
+L 0x91FD mandos COMMAND MODE
+C 0x9206 desde ahora, del editor
+C 0x9208 si se viene del editor
+C 0x920B textos de COMMAND MODE
+C 0x9219 a, cuantos
+L 0x921F ensena_un_piso
+C 0x9222 el piso, de 0 a 31
+C 0x9225 a, el numero
+L 0x922E espera_una_orden
+C 0x9231 INS: el siguiente
+C 0x9236 DEL: el anterior
+C 0x923B la fila 6 del teclado
+C 0x9240 F1: cambiarlo
+C 0x9242 EDITOR MODE
+C 0x9245 F3: cambiar dos de sitio
+C 0x924A la fila 7 del teclado
+C 0x924F F4: a la cinta
+C 0x9254 F5: de la cinta
+L 0x9263 pinta_el_piso
+C 0x9269 el piso, una casilla por byte
+L 0x926F una_cosa_2
+C 0x9275 nada raro
+L 0x927B su_caracter_2
+C 0x927B caracter de cada cosa
+L 0x9282 escribela_2
+C 0x9282 la rutina que escribe en el video, copiada en la RAM
+L 0x928B pinta_el_suelo
+C 0x928B 32 veces
+L 0x928D una_del_suelo
+C 0x928E la salida
+C 0x9294 el piso, de 0 a 31
+L 0x929C pinta_esa
+C 0x929C la rutina que escribe en el video, copiada en la RAM
+L 0x92A3 un_ladrillo_2
+L 0x92A8 piso_anterior
+C 0x92A8 el piso, de 0 a 31
+L 0x92AE piso_siguiente
+C 0x92AE el piso, de 0 a 31
+L 0x92B2 cambia_de_piso
+C 0x92B2 solo los dieciseis primeros
+C 0x92B4 el piso, de 0 a 31
+L 0x92BA despliega_el_piso
+L 0x92BD dos_casillas
+C 0x92BE la casilla de la izquierda
+C 0x92C2 cuatro bits
+C 0x92C7 y la de la derecha
+L 0x92D2 donde_esta_el_piso
+C 0x92D2 el piso, una casilla por byte
+C 0x92D5 el piso, de 0 a 31
+L 0x92D8 busca_el_piso a, el numero
+C 0x92D8 el mapa, 72 por 78
+C 0x92DB 320 bytes cada uno
+L 0x92E1 otro_mas
+L 0x92E6 cambia_dos_pisos
+C 0x92E9 texto CHANGE FLOOR
+C 0x92F8 el piso, de 0 a 31
+C 0x92FB a, el numero
+C 0x9303 la rutina que escribe en el video, copiada en la RAM
+C 0x9308 el piso, de 0 a 31
+L 0x930C elige_el_otro
+C 0x930F a, el numero
+C 0x9317 RETURN
+C 0x931B INS
+C 0x931F DEL
+C 0x9323 STOP
+C 0x9326 COMMAND MODE
+L 0x932B sube_uno
+L 0x932E baja_uno
+L 0x932F vuelta_al_primero
+L 0x9335 cambialos
+C 0x9335 el piso, de 0 a 31
+C 0x9339 era el mismo
+C 0x933D a, el numero
+C 0x9343 a, el numero
+L 0x9346 cambia_un_byte
+C 0x9347 lo guarda en los de repuesto
+C 0x934A y lo recupera
+C 0x9353 COMMAND MODE
+L 0x9356 guarda_en_la_cinta
+C 0x9356 textos de la cinta
+C 0x9359 192 veces
+C 0x935B de, el rotulo
+C 0x935E COMMAND MODE
+C 0x9363 el motor y el tono
+C 0x9368 diez marcas
+C 0x936A 10 veces
+L 0x936C una_marca
+C 0x9374 el mapa, 72 por 78
+C 0x9377 los dieciseis pisos
+L 0x937A un_byte
+C 0x937C los dieciseis pisos que se pueden cambiar
+L 0x938A acaba_de_guardar
+C 0x938E COMMAND MODE
+L 0x9391 lee_de_la_cinta
+C 0x9396 de, el rotulo
+C 0x9399 COMMAND MODE
+C 0x939C busca el tono
+C 0x93A1 y las marcas
+C 0x93A6 el mapa, 72 por 78
+C 0x93A9 los dieciseis pisos
+L 0x93AC un_byte_2
+C 0x93B5 a su sitio en la RAM
+L 0x93BC acaba_de_leer
+C 0x93C0 COMMAND MODE
+L 0x93C3 busca_las_marcas
+C 0x93C3 diez seguidas
+L 0x93C5 mira_una
+C 0x93CB es una
+L 0x93D3 pide_RETURN de, el rotulo
+C 0x93DE b, el color; de, el texto
+C 0x93E7 b, el color; de, el texto
+C 0x93F2 b, el color; de, el texto
+L 0x93F5 espera_RETURN
+C 0x93F8 STOP
+C 0x93F9 la fila 7 del teclado
+L 0x940F editor EDITOR MODE
+C 0x9411 a, cuantos
+C 0x9414 texto EDITOR MODE
+C 0x9420 ayuda del editor
+C 0x9432 la rutina que escribe en el video, copiada en la RAM
+C 0x943B el cursor del editor: columna y linea
+L 0x943E sigue_el_cursor
+C 0x943E el cursor del editor: columna y linea
+C 0x9446 espacio: borrar
+C 0x944B el 0: la salida
+C 0x944D solo se mueve por la fila de abajo
+C 0x9450 el 1: pared
+C 0x9455 del 2 al 9
+C 0x945A de la A a la D
+C 0x9462 derecha
+C 0x9466 izquierda
+C 0x946A arriba
+C 0x946E abajo
+C 0x9472 CLS: todo fuera
+C 0x9477 la fila 7 del teclado
+C 0x947C BS: salir sin guardar
+C 0x947E COMMAND MODE
+C 0x9481 ESC: salir y guardar
+C 0x9485 lo guarda
+C 0x9488 COMMAND MODE
+L 0x948B espera_con_el_cursor
+C 0x948B en mayusculas
+C 0x949A parpadea
+L 0x94A0 pinta_el_cursor
+C 0x94A2 a, cual; d y e, linea y columna; h, dibujo; l, color
+L 0x94AE cursor_a_la_derecha
+L 0x94B2 apunta_el_cursor
+C 0x94B2 el cursor del editor: columna y linea
+L 0x94B9 cursor_a_la_izquierda
+L 0x94BF cursor_abajo
+C 0x94C2 no baja de ahi
+L 0x94CA cursor_arriba
+C 0x94CD ni sube mas
+L 0x94D5 borra_una_cosa
+L 0x94D7 una_letra_2
+L 0x94D9 pon_una_cosa
+C 0x94DA de, columna y linea; salen iy, en el piso, y hl, en la pantalla
+C 0x94DE esa casilla
+C 0x94E2 caracter de cada cosa
+L 0x94EA pinta_la_cosa
+C 0x94EA la rutina que escribe en el video, copiada en la RAM
+L 0x94F0 pon_una_pared
+C 0x94F0 de, columna y linea; salen iy, en el piso, y hl, en la pantalla
+C 0x94F3 esa casilla
+L 0x94FC borralo_todo
+C 0x94FC el piso, una casilla por byte
+C 0x94FF el piso, una casilla por byte
+C 0x9505 el piso, una casilla por byte
+C 0x9507 608 bytes
+C 0x9509 32 bytes
+C 0x950C menos el suelo
+C 0x950E 32 bytes
+L 0x9516 guarda_el_piso
+L 0x951A dos_casillas_2
+C 0x951B a cuatro bits cada una
+C 0x951F la casilla de al lado
+C 0x9520 las dos en un byte
+L 0x952A pon_la_salida solo se mueve por la fila de abajo
+L 0x952D cursor_de_la_salida
+C 0x9530 derecha
+C 0x9534 izquierda
+C 0x9538 espacio: ahi
+C 0x953C de, columna y linea; salen iy, en el piso, y hl, en la pantalla
+C 0x953F la fila de abajo: 0Fh, donde saldra la salida
+C 0x9542 la fila de abajo: 0Fh, donde saldra la salida
+C 0x9545 32 bytes
+C 0x9548 fuera la de antes
+C 0x954A 32 bytes
+C 0x954C y esta
+L 0x9556 salida_a_la_derecha
+L 0x955C salida_a_la_izquierda
+B 0x9562 ===== LOS DIBUJOS Y LA MUSICA =====
+L 0x9562 dibujos
+C 0x9562 un color por juego de letras
+C 0x9569 doce: cuatro colores en cada tercio
+L 0x956B un_juego_de_letras
+C 0x956D letras
+L 0x958D dibujos_del_piso
+L 0x9592 en_un_tercio
+C 0x9595 dibujos del piso
+C 0x9598 diez caracteres
+C 0x95A3 colores de las estrellas
+C 0x95A6 6 veces
+L 0x95A8 color_de_una_estrella
+C 0x95BF los trozos de la barra
+L 0x95C5 un_trozo_de_barra
+C 0x95CC un punto mas cada vez
+C 0x95CD entre 2
+C 0x95DC los sprites
+C 0x95EB sprites 2
+L 0x95F0 ojos
+C 0x95F0 8 veces
+L 0x95F2 media_figura
+C 0x95F3 la rutina que escribe en el video, copiada en la RAM
+C 0x9602 y ahora, vueltos
+L 0x960B vuelve_un_sprite
+L 0x960D vuelve_una_linea
+L 0x9616 vuelve_un_punto
+C 0x9616 sale por la derecha
+C 0x961A y entra por la izquierda
+C 0x9624 los de ojos anchos, un punto menos
+L 0x962B recoloca_la_linea
+C 0x962B lo arrima al borde
+C 0x9633 la rutina que escribe en el video, copiada en la RAM
+C 0x963D la rutina que escribe en el video, copiada en la RAM
+C 0x964B la siguiente
+C 0x9650 el enemigo, hundiendose
+L 0x9659 se_hunde
+L 0x965F sale
+C 0x9668 los carteles de los puntos
+L 0x966E un_cartel
+C 0x9673 por ocho: de caracteres a puntos
+C 0x967F cifras pequenas
+C 0x9689 cursor
+C 0x968F 32 bytes
+L 0x9695 media_cifra
+L 0x96A3 las_dos_mitades
+C 0x96A7 la otra mitad del sprite
+L 0x96B1 una_mitad
+C 0x96BC dos caracteres mas alla
+L 0x96C1 musica
+C 0x96C1 lo que falta para la nota siguiente
+C 0x96C4 lo que falta para la nota siguiente
+C 0x96C5 aun no toca
+C 0x96C6 siete vueltas
+C 0x96C8 por que nota va la musica
+C 0x96CD 64 notas
+C 0x96CF por que nota va la musica
+C 0x96D3 musica voz B
+C 0x96DA la voz B
+C 0x96E6 y la C
+L 0x96E9 toca_una_nota
+C 0x96EB silencio
+C 0x96EE el periodo
+C 0x9703 a medio volumen
+L 0x9708 silencio
